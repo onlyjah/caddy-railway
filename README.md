@@ -30,7 +30,8 @@ Caddy listens on `:8080`. Without a config of its own, the image shows Caddy's w
 
 ```sh
 # first set CADDY_RELEASE in the Dockerfile to the new version
-docker build --build-arg CADDY_PLUGINS=github.com/mholt/caddy-ratelimit -t ghcr.io/onlyjah/caddy:<version> .
+docker build --platform linux/amd64 --build-arg CADDY_PLUGINS=github.com/mholt/caddy-ratelimit \
+  -t ghcr.io/onlyjah/caddy:<version> .
 docker push ghcr.io/onlyjah/caddy:<version>
 ```
 
@@ -39,4 +40,4 @@ Then change the version in each project's `gateway/Dockerfile`.
 The list of additions is empty unless you give it, so leaving out `CADDY_PLUGINS` makes an image with no rate limiting.
 The build prints what went in: look for `http.handlers.rate_limit`.
 
-The licence is in [LICENSE](LICENSE). Written with Claude (AI), December 25, 2026.
+MIT licensed, by Caddy's author: [LICENSE](LICENSE). Written with Claude (AI), December 25, 2026.
